@@ -85,6 +85,7 @@ jobs:
         uses: pleme-io/actions/tatara-script@main
         with:
           script-file: tools/mutation-sweep.tlisp
+          stdlib: "true"
         env:
           PATHS: ${{ inputs.paths }}
 
