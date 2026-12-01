@@ -78,6 +78,7 @@ def _resolve_openapi_path() -> Path:
 
 OPENAPI_YAML = _resolve_openapi_path()
 SKIP_YML = Path(__file__).parent / "skip.yml"
+SDK_CALL_KWARGS = frozenset({"sdk_create", "sdk_update", "sdk_delete", "sdk_read", "sdk_call"})
 COVERAGE_MD = Path(__file__).parent / "COVERAGE.md"
 
 
@@ -199,6 +200,11 @@ def _extract_call_api(tree: ast.AST) -> list:
             m = n.args[2]
             if isinstance(m, ast.Constant) and isinstance(m.value, str):
                 out.append(m.value)
+        for kw in n.keywords:
+            if kw.arg in SDK_CALL_KWARGS:
+                pair = _literal_or_none(kw.value)
+                if isinstance(pair, (tuple, list)) and len(pair) == 2 and isinstance(pair[1], str):
+                    out.append(pair[1])
     return out
 
 
