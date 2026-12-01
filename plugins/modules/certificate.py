@@ -24,10 +24,10 @@ options:
       choices: ["present", "absent"]
       default: present
     certificate_data:
-      description: "Content of the certificate in a Base64 format."
+      description: "Content of the certificate PEM in a Base64 format."
       type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     description:
       description: "Description of the object"
@@ -36,26 +36,19 @@ options:
       description: "How many days before the expiration of the certificate would you like to be notified."
       type: list
       elements: str
-    format:
-      description: "CertificateFormat of the certificate and private key, possible values: cer,crt,pem,pfx,p12.
-Required when passing inline certificate content with --certificate-data or --key-data, otherwise format is derived from the file extension."
-      type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     key:
       description: "The name of a key to use to encrypt the certificate's key (if empty, the
 account default protectionKey key will be used)"
       type: str
     key_data:
-      description: "Content of the certificate's private key in a Base64 format."
+      description: "Content of the certificate's private key PEM in a Base64 format."
       type: str
     name:
       description: "Certificate name"
       type: str
       required: true
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this certificate"
       type: list
       elements: str
 '''
@@ -84,8 +77,6 @@ argument_spec = {
     'delete_protection': {'type': 'str'},
     'description': {'type': 'str'},
     'expiration_event_in': {'type': 'list', 'elements': 'str'},
-    'format': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'key': {'type': 'str'},
     'key_data': {'type': 'str'},
     'name': {'type': 'str', 'required': True},

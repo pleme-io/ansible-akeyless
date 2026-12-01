@@ -24,13 +24,10 @@ options:
       choices: ["present", "absent"]
       default: present
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     ping_administrative_port:
@@ -49,14 +46,14 @@ options:
       description: "OAuth Client Authentication Type [CLIENT_SECRET, PRIVATE_KEY_JWT, CLIENT_TLS_CERTIFICATE]"
       type: str
     ping_enforce_replay_prevention:
-      description: "Determines whether PingFederate requires a unique signed JWT from the client for each action (relevant for PRIVATE_KEY_JWT authentication method) [true/false]"
+      description: "Determines whether PingFederate requires a unique signed JWT from the client for each action (relevant for PRIVATE_KEY_JWT authentication method)"
       type: str
     ping_grant_types:
       description: "List of OAuth client grant types [IMPLICIT, AUTHORIZATION_CODE, CLIENT_CREDENTIALS, TOKEN_EXCHANGE, REFRESH_TOKEN, ASSERTION_GRANTS, PASSWORD, RESOURCE_OWNER_CREDENTIALS]. If no explicit value is given, AUTHORIZATION_CODE will be selected as default."
       type: list
       elements: str
     ping_issuer_dn:
-      description: "Issuer DN of trusted CA certificate that imported into Ping Federate server. You may select Trust Any to trust all the existing issuers in Ping Federate server. Used in conjunction with ping-cert-subject-dn (relevant for CLIENT_TLS_CERTIFICATE authentication method)"
+      description: "Issuer DN of trusted CA certificate that imported into Ping Federate server. You may select 'Trust Any' to trust all the existing issuers in Ping Federate server. Used in conjunction with ping-cert-subject-dn (relevant for CLIENT_TLS_CERTIFICATE authentication method)"
       type: str
     ping_jwks:
       description: "Base64-encoded JSON Web Key Set (JWKS). If no explicit value is given, the producer will create JWKs and matched signed JWT (Sign Algo: RS256) and return it as value (relevant for PRIVATE_KEY_JWT authentication method)"
@@ -88,7 +85,7 @@ options:
       description: "Dynamic producer encryption key"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -120,7 +117,6 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'ping_administrative_port': {'type': 'str'},
     'ping_atm_id': {'type': 'str'},

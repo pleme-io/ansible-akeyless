@@ -17,7 +17,8 @@ extends_documentation_fragment:
   - drzln0.akeyless.auth
 description:
   - Retrieve information about roles_info.
-options: {}
+options:
+    {}
 '''
 
 EXAMPLES = r'''

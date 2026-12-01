@@ -23,9 +23,6 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     db_server_certificates:
       description: "(Optional) DB server certificates"
       type: str
@@ -33,13 +30,10 @@ options:
       description: "(Optional) Server name for certificate verification"
       type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     oracle_host:
@@ -51,9 +45,6 @@ options:
     oracle_port:
       description: "Oracle Port"
       type: str
-    oracle_revocation_statements:
-      description: "Oracle Revocation statements"
-      type: str
     oracle_screation_statements:
       description: "Oracle Creation statements"
       type: str
@@ -63,14 +54,11 @@ options:
     oracle_username:
       description: "Oracle Username"
       type: str
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -101,20 +89,16 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'custom_username_template': {'type': 'str'},
     'db_server_certificates': {'type': 'str'},
     'db_server_name': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'oracle_host': {'type': 'str'},
     'oracle_password': {'type': 'str'},
     'oracle_port': {'type': 'str'},
-    'oracle_revocation_statements': {'type': 'str'},
     'oracle_screation_statements': {'type': 'str'},
     'oracle_service_name': {'type': 'str'},
     'oracle_username': {'type': 'str'},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},

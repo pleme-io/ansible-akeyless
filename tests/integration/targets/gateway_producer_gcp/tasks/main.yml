@@ -8,9 +8,10 @@
 
   tasks:
     - name: Create gateway_producer_gcp
-      drzln0.akeyless.gateway_producer_gcp:
+      gateway_producer_gcp:
         state: present
         name: "test_value"
+        service_account_type: "test_value"
       register: create_result
 
     - name: Verify creation
@@ -19,15 +20,17 @@
           - create_result.changed
 
     - name: Create gateway_producer_gcp (idempotent)
-      drzln0.akeyless.gateway_producer_gcp:
+      gateway_producer_gcp:
         state: present
         name: "test_value"
+        service_account_type: "test_value"
       register: idempotent_result
 
     - name: Delete gateway_producer_gcp
-      drzln0.akeyless.gateway_producer_gcp:
+      gateway_producer_gcp:
         state: absent
         name: "test_value"
+        service_account_type: "test_value"
       register: delete_result
 
     - name: Verify deletion

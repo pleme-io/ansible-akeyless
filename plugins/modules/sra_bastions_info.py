@@ -17,7 +17,8 @@ extends_documentation_fragment:
   - drzln0.akeyless.auth
 description:
   - Retrieve information about sra_bastions_info.
-options: {}
+options:
+    {}
 '''
 
 EXAMPLES = r'''
@@ -28,7 +29,7 @@ EXAMPLES = r'''
 
 RETURN = r'''
 allowed_urls_only:
-  description: "Filter the response to show only bastions allowed URLs"
+  description: ""
   type: bool
   returned: success
 '''

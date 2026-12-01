@@ -24,16 +24,15 @@ options:
       choices: ["present", "absent"]
       default: present
     certificate_ttl:
-      description: "Server certificate TTL in days"
+      description: ""
       type: int
     hostname:
       description: "Hostname"
       type: str
       required: true
     root:
-      description: "Root path of KMIP Resources"
+      description: ""
       type: str
-      required: true
 '''
 
 EXAMPLES = r'''
@@ -58,7 +57,7 @@ argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'certificate_ttl': {'type': 'int'},
     'hostname': {'type': 'str', 'required': True},
-    'root': {'type': 'str', 'required': True},
+    'root': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

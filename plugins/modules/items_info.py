@@ -17,7 +17,8 @@ extends_documentation_fragment:
   - drzln0.akeyless.auth
 description:
   - Retrieve information about items_info.
-options: {}
+options:
+    {}
 '''
 
 EXAMPLES = r'''
@@ -31,29 +32,13 @@ accessibility:
   description: "for personal password manager"
   type: str
   returned: success
-advanced_filter:
-  description: "Filter by item name/username/website or part of it"
-  type: str
-  returned: success
-auto_pagination:
-  description: "Retrieve all items using pagination, when disabled retrieving only first 1000 items"
-  type: str
-  returned: success
-current_folder:
-  description: "List only items in the current folder (excludes subfolders)"
-  type: bool
-  returned: success
 filter:
   description: "Filter by item name or part of it"
   type: str
   returned: success
 minimal_view:
-  description: "Show only basic information of the items"
+  description: ""
   type: bool
-  returned: success
-modified_after:
-  description: "List only secrets modified after specified date (in unix time)"
-  type: int
   returned: success
 pagination_token:
   description: "Next page reference"
@@ -62,10 +47,6 @@ pagination_token:
 path:
   description: "Path to folder"
   type: str
-  returned: success
-sra_only:
-  description: "Filter by items with SRA functionality enabled"
-  type: bool
   returned: success
 sub_types:
   description: ""

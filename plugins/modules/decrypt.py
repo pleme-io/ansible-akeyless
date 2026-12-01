@@ -37,9 +37,6 @@ options:
     output_format:
       description: "Output format (e.g. base64)"
       type: str
-    version:
-      description: "Key version (classic keys only)"
-      type: int
 '''
 
 EXAMPLES = r'''
@@ -66,7 +63,6 @@ argument_spec = {
     'item_id': {'type': 'int'},
     'key_name': {'type': 'str', 'required': True},
     'output_format': {'type': 'str'},
-    'version': {'type': 'int'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

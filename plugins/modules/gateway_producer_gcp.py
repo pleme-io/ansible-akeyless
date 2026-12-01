@@ -23,17 +23,8 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    access_type:
-      description: ""
-      type: str
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    fixed_user_claim_keyname:
-      description: "For externally provided users, denotes the key-name of IdP claim to extract the username from (Relevant only when --access-type=external)"
+      description: "Protection from accidental deletion of this item"
       type: str
     gcp_cred_type:
       description: ""
@@ -42,41 +33,30 @@ options:
       description: "Base64-encoded service account private key text"
       type: str
     gcp_key_algo:
-      description: "Service account key algorithm, e.g. KEY_ALG_RSA_1024 (Relevant only when --access-type=sa and --gcp-cred-type=key)"
-      type: str
-    gcp_project_id:
-      description: "GCP Project ID override for dynamic secret operations"
+      description: "Service account key algorithm, e.g. KEY_ALG_RSA_1024"
       type: str
     gcp_sa_email:
-      description: "The email of the fixed service account to generate keys or tokens for (Relevant only when --access-type=sa and --service-account-type=fixed)"
+      description: "The email of the fixed service acocunt to generate keys or tokens for. (revelant for service-account-type=fixed)"
       type: str
     gcp_token_scopes:
-      description: "Access token scopes list, e.g. scope1,scope2 (Relevant only when --access-type=sa; required when --gcp-cred-type=token)"
+      description: "Access token scopes list, e.g. scope1,scope2"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     role_binding:
-      description: "Role binding definitions in JSON format (Relevant only when --access-type=sa and --service-account-type=dynamic)"
+      description: "Role binding definitions in json format"
       type: str
-    role_names:
-      description: "Comma-separated list of GCP roles to assign to the user (Relevant only when --access-type=external)"
-      type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     service_account_type:
-      description: "The type of the GCP service account. Options [fixed, dynamic] (Relevant only when --access-type=sa)"
+      description: "The type of the gcp dynamic secret. Options[fixed, dynamic]"
       type: str
+      required: true
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -107,23 +87,16 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'access_type': {'type': 'str'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'fixed_user_claim_keyname': {'type': 'str'},
     'gcp_cred_type': {'type': 'str'},
     'gcp_key': {'type': 'str'},
     'gcp_key_algo': {'type': 'str'},
-    'gcp_project_id': {'type': 'str'},
     'gcp_sa_email': {'type': 'str'},
     'gcp_token_scopes': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'producer_encryption_key_name': {'type': 'str'},
     'role_binding': {'type': 'str'},
-    'role_names': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
-    'service_account_type': {'type': 'str'},
+    'service_account_type': {'type': 'str', 'required': True},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

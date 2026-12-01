@@ -23,9 +23,6 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    ProviderType:
-      description: ""
-      type: str
     allowed_users:
       description: "Users allowed to fetch the certificate, e.g. root,ubuntu"
       type: str
@@ -39,15 +36,6 @@ options:
     extensions:
       description: "Signed certificates with extensions, e.g. permit-port-forwarding"
       type: dict
-    external_username:
-      description: "Externally provided username [true/false]"
-      type: str
-    fixed_user_claim_keyname:
-      description: "Key-name of IdP claim to extract username from (for external-username=true)"
-      type: str
-    host_provider:
-      description: "Host provider type [explicit/target]"
-      type: str
     name:
       description: "SSH certificate issuer name"
       type: str
@@ -55,19 +43,12 @@ options:
     principals:
       description: "Signed certificates with principal, e.g. example_role1,example_role2"
       type: str
-    secure_access_use_internal_ssh_access:
-      description: "Use internal SSH Access"
-      type: bool
     signer_key_name:
       description: "Key to sign the certificate with"
       type: str
       required: true
     tag:
       description: "Tags for the SSH cert issuer"
-      type: list
-      elements: str
-    target:
-      description: "A list of linked targets to be associated, Relevant only for Secure Remote Access for ssh cert issuer, ldap rotated secret and ldap dynamic secret, To specify multiple targets use argument multiple times"
       type: list
       elements: str
     ttl:
@@ -96,20 +77,14 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'ProviderType': {'type': 'str'},
     'allowed_users': {'type': 'str', 'required': True},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'extensions': {'type': 'dict'},
-    'external_username': {'type': 'str'},
-    'fixed_user_claim_keyname': {'type': 'str'},
-    'host_provider': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'principals': {'type': 'str'},
-    'secure_access_use_internal_ssh_access': {'type': 'bool'},
     'signer_key_name': {'type': 'str', 'required': True},
     'tag': {'type': 'list', 'elements': 'str'},
-    'target': {'type': 'list', 'elements': 'str'},
     'ttl': {'type': 'int', 'required': True},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

@@ -23,36 +23,18 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    ProviderType:
-      description: ""
-      type: str
     bind_dn:
       description: "Bind DN"
       type: str
     bind_dn_password:
       description: "Bind DN Password"
       type: str
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     external_username:
-      description: "Externally provided username [true/false]"
+      description: "Fixed user"
       type: str
-    fixed_user_claim_keyname:
-      description: "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for external-username=true)"
-      type: str
-    group_dn:
-      description: "Group DN which the temporary user should be added"
-      type: str
-    host_provider:
-      description: "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for Secure Remote Access of ssh cert issuer, ldap rotated secret and ldap dynamic secret"
-      type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     ldap_ca_cert:
       description: "CA Certificate File Content"
       type: str
@@ -60,27 +42,14 @@ options:
       description: "LDAP Server URL"
       type: str
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
-    secure_access_rd_gateway_server:
-      description: "RD Gateway server"
-      type: str
     tags:
-      description: "Add tags attached to this object"
-      type: list
-      elements: str
-    target:
-      description: "A list of linked targets to be associated, Relevant only for Secure Remote Access for ssh cert issuer, ldap rotated secret and ldap dynamic secret, To specify multiple targets use argument multiple times"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -120,25 +89,15 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'ProviderType': {'type': 'str'},
     'bind_dn': {'type': 'str'},
     'bind_dn_password': {'type': 'str'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
     'external_username': {'type': 'str'},
-    'fixed_user_claim_keyname': {'type': 'str'},
-    'group_dn': {'type': 'str'},
-    'host_provider': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'ldap_ca_cert': {'type': 'str'},
     'ldap_url': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
-    'secure_access_rd_gateway_server': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
-    'target': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'token_expiration': {'type': 'str'},
     'user_attribute': {'type': 'str'},

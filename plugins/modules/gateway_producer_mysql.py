@@ -23,9 +23,6 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     db_server_certificates:
       description: "(Optional) DB server certificates"
       type: str
@@ -33,11 +30,8 @@ options:
       description: "(Optional) Server name for certificate verification"
       type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     mysql_dbname:
       description: "MySQL DB Name"
       type: str
@@ -50,9 +44,6 @@ options:
     mysql_port:
       description: "MySQL Port"
       type: str
-    mysql_revocation_statements:
-      description: "MySQL Revocation statements"
-      type: str
     mysql_screation_statements:
       description: "MySQL Creation statements"
       type: str
@@ -60,26 +51,20 @@ options:
       description: "MySQL Username"
       type: str
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     ssl:
-      description: "Enable/Disable SSL [true/false]"
+      description: "SSL connection mode"
       type: bool
     ssl_certificate:
       description: "SSL connection certificate"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -110,22 +95,17 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'custom_username_template': {'type': 'str'},
     'db_server_certificates': {'type': 'str'},
     'db_server_name': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'mysql_dbname': {'type': 'str'},
     'mysql_host': {'type': 'str'},
     'mysql_password': {'type': 'str'},
     'mysql_port': {'type': 'str'},
-    'mysql_revocation_statements': {'type': 'str'},
     'mysql_screation_statements': {'type': 'str'},
     'mysql_username': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
     'ssl': {'type': 'bool'},
     'ssl_certificate': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},

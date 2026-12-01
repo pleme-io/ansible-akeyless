@@ -30,33 +30,9 @@ EXAMPLES = r'''
 '''
 
 RETURN = r'''
-accessibility:
-  description: "for personal password manager"
-  type: str
-  returned: success
-bastion_details:
-  description: "Indicate if the item should return with ztb cluster details (url, etc)"
-  type: bool
-  returned: success
-der_certificate_format:
-  description: "The certificate will be displayed in DER format"
-  type: bool
-  returned: success
-gateway_details:
-  description: "Indicate if the item should return with clusters details (url, etc)"
-  type: bool
-  returned: success
-item_custom_fields_details:
-  description: "Include all item custom fields details"
-  type: bool
-  returned: success
 item_id:
   description: "Item id of the item"
   type: int
-  returned: success
-services_details:
-  description: "Include all associated services details"
-  type: bool
   returned: success
 show_versions:
   description: "Include all item versions in reply"

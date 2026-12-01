@@ -26,22 +26,13 @@ options:
     creation_statements:
       description: "PostgreSQL Creation statements"
       type: str
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     postgresql_db_name:
       description: "PostgreSQL DB Name"
       type: str
@@ -63,14 +54,11 @@ options:
     revocation_statement:
       description: "PostgreSQL Revocation statements"
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     ssl:
-      description: "Enable/Disable SSL [true/false]"
+      description: "SSL connection mode"
       type: bool
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -102,11 +90,8 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'creation_statements': {'type': 'str'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'postgresql_db_name': {'type': 'str'},
     'postgresql_host': {'type': 'str'},
     'postgresql_password': {'type': 'str'},
@@ -114,7 +99,6 @@ argument_spec = {
     'postgresql_username': {'type': 'str'},
     'producer_encryption_key': {'type': 'str'},
     'revocation_statement': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
     'ssl': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
