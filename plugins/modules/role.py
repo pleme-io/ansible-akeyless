@@ -32,23 +32,9 @@ options:
     comment:
       description: "Deprecated - use description"
       type: str
-    delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
     description:
       description: "Role description"
       type: str
-    event_center_access:
-      description: "Allow this role to view Event Center. Currently only 'none', 'scoped' and 'all'
-values are supported"
-      type: str
-    event_forwarders_access:
-      description: "Allow this role to manage Event Forwarders. Currently only 'none' and 'all' values are supported."
-      type: str
-    event_forwarders_name:
-      description: "Allow this role to manage the following Event Forwarders."
-      type: list
-      elements: str
     gw_analytics_access:
       description: "Allow this role to view gateway analytics"
       type: str
@@ -56,15 +42,8 @@ values are supported"
       description: "Role name"
       type: str
       required: true
-    reverse_rbac_access:
-      description: "Allow this role to view Reverse RBAC. Supported values: 'scoped', 'all'."
-      type: str
     sra_reports_access:
       description: "Allow this role to view SRA reports"
-      type: str
-    usage_reports_access:
-      description: "Allow this role to view Usage Report. Currently only 'none' and
-'all' values are supported."
       type: str
 '''
 
@@ -91,16 +70,10 @@ argument_spec = {
     'analytics_access': {'type': 'str'},
     'audit_access': {'type': 'str'},
     'comment': {'type': 'str'},
-    'delete_protection': {'type': 'str'},
     'description': {'type': 'str'},
-    'event_center_access': {'type': 'str'},
-    'event_forwarders_access': {'type': 'str'},
-    'event_forwarders_name': {'type': 'list', 'elements': 'str'},
     'gw_analytics_access': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
-    'reverse_rbac_access': {'type': 'str'},
     'sra_reports_access': {'type': 'str'},
-    'usage_reports_access': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

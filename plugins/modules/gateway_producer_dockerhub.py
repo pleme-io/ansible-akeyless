@@ -24,7 +24,7 @@ options:
       choices: ["present", "absent"]
       default: present
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     dockerhub_password:
       description: "DockerhubPassword is either the user's password access token to manage the repository"
@@ -36,18 +36,15 @@ valid options are in 'repo:admin', 'repo:write', 'repo:read', 'repo:public_read'
     dockerhub_username:
       description: "DockerhubUsername is the name of the user in dockerhub"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -82,7 +79,6 @@ argument_spec = {
     'dockerhub_password': {'type': 'str'},
     'dockerhub_token_scopes': {'type': 'str'},
     'dockerhub_username': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'producer_encryption_key_name': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},

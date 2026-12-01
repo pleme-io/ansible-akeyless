@@ -24,7 +24,7 @@ options:
       choices: ["present", "absent"]
       default: present
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     github_app_id:
       description: "Github app id"
@@ -36,25 +36,15 @@ options:
       description: "Base URL"
       type: str
     installation_id:
-      description: "GitHub application installation id"
+      description: "Github app installation id"
       type: int
-    installation_organization:
-      description: "Optional, mutually exclusive with installation id, GitHub organization name"
-      type: str
     installation_repository:
-      description: "Optional, mutually exclusive with installation id, GitHub repository '<owner>/<repo-name>'"
+      description: "Repository that the app installation has access to"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    tags:
-      description: "Add tags attached to this object"
-      type: list
-      elements: str
     target_name:
       description: "Target name"
       type: str
@@ -66,9 +56,6 @@ options:
       description: "Optional - installation token's allowed repositories"
       type: list
       elements: str
-    token_ttl:
-      description: "Token TTL"
-      type: str
 '''
 
 EXAMPLES = r'''
@@ -96,15 +83,11 @@ argument_spec = {
     'github_app_private_key': {'type': 'str'},
     'github_base_url': {'type': 'str'},
     'installation_id': {'type': 'int'},
-    'installation_organization': {'type': 'str'},
     'installation_repository': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
-    'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'token_permissions': {'type': 'list', 'elements': 'str'},
     'token_repositories': {'type': 'list', 'elements': 'str'},
-    'token_ttl': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

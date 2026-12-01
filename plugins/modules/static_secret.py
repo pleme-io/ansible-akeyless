@@ -32,28 +32,32 @@ options:
     description:
       description: "Description of the object"
       type: str
-    format:
-      description: "Secret format [text/json/key-value] (relevant only for type 'generic')"
-      type: str
-    lock_during_sra_session:
-      description: "Lock this secret for read/update while an SRA session is active"
-      type: str
-    max_versions:
-      description: "Set the maximum number of versions, limited by the account settings defaults."
-      type: str
     name:
       description: "Secret name"
       type: str
       required: true
+    password_manager_custom_field:
+      description: "For Password Management use, additional fields"
+      type: dict
+    password_manager_inject_url:
+      description: "For Password Management use, reflect the website context"
+      type: list
+      elements: str
+    password_manager_password:
+      description: "For Password Management use, additional fields"
+      type: str
+    password_manager_username:
+      description: "For Password Management use"
+      type: str
     protection_key:
       description: "Encryption key name for the secret"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     type:
-      description: "The secret sub type [generic/password]"
+      description: "For Password Management use, reflect the website context"
       type: str
     value:
       description: "The secret value"
@@ -84,10 +88,11 @@ argument_spec = {
     'accessibility': {'type': 'str'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
-    'format': {'type': 'str'},
-    'lock_during_sra_session': {'type': 'str'},
-    'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
+    'password_manager_custom_field': {'type': 'dict'},
+    'password_manager_inject_url': {'type': 'list', 'elements': 'str'},
+    'password_manager_password': {'type': 'str'},
+    'password_manager_username': {'type': 'str'},
     'protection_key': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'type': {'type': 'str'},

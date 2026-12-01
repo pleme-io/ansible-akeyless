@@ -32,16 +32,13 @@ https://webhook.example.com/sync/create"
       type: str
       required: true
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     enable_admin_rotation:
       description: "Should admin credentials be rotated"
       type: bool
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     payload:
@@ -60,7 +57,7 @@ https://webhook.example.com/sync/revoke"
 https://webhook.example.com/sync/rotate"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     timeout_sec:
@@ -95,7 +92,6 @@ argument_spec = {
     'create_sync_url': {'type': 'str', 'required': True},
     'delete_protection': {'type': 'str'},
     'enable_admin_rotation': {'type': 'bool'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'payload': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},

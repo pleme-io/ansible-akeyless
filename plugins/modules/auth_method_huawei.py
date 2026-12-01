@@ -27,14 +27,6 @@ options:
       description: "Access expiration date in Unix timestamp (select 0 for access without
 expiry date)"
       type: int
-    allowed_client_type:
-      description: "limit the auth method usage for specific client types [cli,ui,gateway-admin,sdk,mobile,extension]"
-      type: list
-      elements: str
-    audit_logs_claims:
-      description: "Subclaims to include in audit logs, e.g '--audit-logs-claims email --audit-logs-claims username'"
-      type: list
-      elements: str
     auth_url:
       description: "sts URL"
       type: str
@@ -66,16 +58,6 @@ expiry date)"
       description: "A list of full user-name that the access is restricted to"
       type: list
       elements: str
-    delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    description:
-      description: "Auth Method description"
-      type: str
-    expiration_event_in:
-      description: "How many days before the expiration of the auth method would you like to be notified."
-      type: list
-      elements: str
     force_sub_claims:
       description: "if true: enforce role-association must include sub claims"
       type: bool
@@ -90,10 +72,6 @@ expiry date)"
       description: "Auth Method name"
       type: str
       required: true
-    product_type:
-      description: "Choose the relevant product type for the auth method [sm, sra, pm, dp, ca]"
-      type: list
-      elements: str
 '''
 
 EXAMPLES = r'''
@@ -117,8 +95,6 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'access_expires': {'type': 'int'},
-    'allowed_client_type': {'type': 'list', 'elements': 'str'},
-    'audit_logs_claims': {'type': 'list', 'elements': 'str'},
     'auth_url': {'type': 'str'},
     'bound_domain_id': {'type': 'list', 'elements': 'str'},
     'bound_domain_name': {'type': 'list', 'elements': 'str'},
@@ -127,14 +103,10 @@ argument_spec = {
     'bound_tenant_name': {'type': 'list', 'elements': 'str'},
     'bound_user_id': {'type': 'list', 'elements': 'str'},
     'bound_user_name': {'type': 'list', 'elements': 'str'},
-    'delete_protection': {'type': 'str'},
-    'description': {'type': 'str'},
-    'expiration_event_in': {'type': 'list', 'elements': 'str'},
     'force_sub_claims': {'type': 'bool'},
     'gw_bound_ips': {'type': 'list', 'elements': 'str'},
     'jwt_ttl': {'type': 'int'},
     'name': {'type': 'str', 'required': True},
-    'product_type': {'type': 'list', 'elements': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

@@ -8,12 +8,9 @@
 
   tasks:
     - name: Create gateway_migration
-      drzln0.akeyless.gateway_migration:
+      gateway_migration:
         state: present
-        hosts: "test_value"
         name: "test_value"
-        si_target_name: "test_value"
-        si_users_path_template: "test_value"
         target_location: "test_value"
       register: create_result
 
@@ -23,22 +20,16 @@
           - create_result.changed
 
     - name: Create gateway_migration (idempotent)
-      drzln0.akeyless.gateway_migration:
+      gateway_migration:
         state: present
-        hosts: "test_value"
         name: "test_value"
-        si_target_name: "test_value"
-        si_users_path_template: "test_value"
         target_location: "test_value"
       register: idempotent_result
 
     - name: Delete gateway_migration
-      drzln0.akeyless.gateway_migration:
+      gateway_migration:
         state: absent
-        hosts: "test_value"
         name: "test_value"
-        si_target_name: "test_value"
-        si_users_path_template: "test_value"
         target_location: "test_value"
       register: delete_result
 

@@ -23,17 +23,8 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
-    k8s_allowed_namespaces:
-      description: "Comma-separated list of allowed K8S namespaces for the generated ServiceAccount (relevant only for k8s-service-account-type=dynamic)"
+      description: "Protection from accidental deletion of this item"
       type: str
     k8s_cluster_ca_cert:
       description: "K8S cluster CA certificate"
@@ -41,62 +32,38 @@ options:
     k8s_cluster_endpoint:
       description: "K8S cluster URL endpoint"
       type: str
-    k8s_cluster_name:
-      description: "K8S cluster name"
-      type: str
     k8s_cluster_token:
       description: "K8S cluster Bearer token"
       type: str
     k8s_namespace:
-      description: "K8S Namespace where the ServiceAccount exists."
-      type: str
-    k8s_predefined_role_name:
-      description: "The pre-existing Role or ClusterRole name to bind the generated ServiceAccount to (relevant only for k8s-service-account-type=dynamic)"
-      type: str
-    k8s_predefined_role_type:
-      description: "Specifies the type of the pre-existing K8S role [Role, ClusterRole] (relevant only for k8s-service-account-type=dynamic)"
-      type: str
-    k8s_rolebinding_yaml_data:
-      description: "Content of the yaml in a Base64 format."
-      type: str
-    k8s_rolebinding_yaml_def:
-      description: "Path to yaml file that contains definitions of K8S role and role binding (relevant only for k8s-service-account-type=dynamic)"
+      description: "K8S namespace"
       type: str
     k8s_service_account:
-      description: "K8S ServiceAccount to extract token from."
-      type: str
-    k8s_service_account_type:
-      description: "K8S ServiceAccount type [fixed, dynamic]."
+      description: "K8S service account"
       type: str
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     secure_access_allow_port_forwading:
-      description: "Enable Port forwarding while using CLI access"
+      description: ""
       type: bool
     secure_access_cluster_endpoint:
-      description: "The K8s cluster endpoint URL"
+      description: ""
       type: str
     secure_access_dashboard_url:
-      description: "The K8s dashboard url"
+      description: ""
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
       description: "Target name"
       type: str
-    use_gw_service_account:
-      description: "Use the GW's service account"
-      type: bool
     user_ttl:
       description: "User TTL"
       type: str
@@ -122,30 +89,19 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
-    'k8s_allowed_namespaces': {'type': 'str'},
     'k8s_cluster_ca_cert': {'type': 'str'},
     'k8s_cluster_endpoint': {'type': 'str'},
-    'k8s_cluster_name': {'type': 'str'},
     'k8s_cluster_token': {'type': 'str'},
     'k8s_namespace': {'type': 'str'},
-    'k8s_predefined_role_name': {'type': 'str'},
-    'k8s_predefined_role_type': {'type': 'str'},
-    'k8s_rolebinding_yaml_data': {'type': 'str'},
-    'k8s_rolebinding_yaml_def': {'type': 'str'},
     'k8s_service_account': {'type': 'str'},
-    'k8s_service_account_type': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'producer_encryption_key_name': {'type': 'str'},
     'secure_access_allow_port_forwading': {'type': 'bool'},
     'secure_access_cluster_endpoint': {'type': 'str'},
     'secure_access_dashboard_url': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
-    'use_gw_service_account': {'type': 'bool'},
     'user_ttl': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

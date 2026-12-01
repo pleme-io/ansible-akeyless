@@ -24,7 +24,7 @@ options:
       choices: ["present", "absent"]
       default: present
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     eks_access_key_id:
       description: "Access Key ID"
@@ -47,27 +47,21 @@ options:
     eks_secret_access_key:
       description: "Secret Access Key"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     secure_access_allow_port_forwading:
-      description: "Enable Port forwarding while using CLI access"
+      description: ""
       type: bool
     secure_access_cluster_endpoint:
-      description: "The K8s cluster endpoint URL"
+      description: ""
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -106,12 +100,10 @@ argument_spec = {
     'eks_cluster_name': {'type': 'str'},
     'eks_region': {'type': 'str'},
     'eks_secret_access_key': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'producer_encryption_key_name': {'type': 'str'},
     'secure_access_allow_port_forwading': {'type': 'bool'},
     'secure_access_cluster_endpoint': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

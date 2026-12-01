@@ -21,12 +21,6 @@ options:
     display_id:
       description: "Display ID of the key"
       type: str
-    hash_function:
-      description: "Hash function (e.g. sha-256)"
-      type: str
-    input_format:
-      description: "Assumed format for plaintext (e.g. base64)"
-      type: str
     item_id:
       description: "Item ID of the key"
       type: int
@@ -38,16 +32,10 @@ options:
       description: "Message to verify"
       type: str
       required: true
-    prehashed:
-      description: "Whether the message is already hashed"
-      type: bool
     signature:
       description: "Signature to verify"
       type: str
       required: true
-    version:
-      description: "Key version"
-      type: int
 '''
 
 EXAMPLES = r'''
@@ -69,14 +57,10 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'display_id': {'type': 'str'},
-    'hash_function': {'type': 'str'},
-    'input_format': {'type': 'str'},
     'item_id': {'type': 'int'},
     'key_name': {'type': 'str', 'required': True},
     'message': {'type': 'str', 'required': True},
-    'prehashed': {'type': 'bool'},
     'signature': {'type': 'str', 'required': True},
-    'version': {'type': 'int'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

@@ -30,7 +30,7 @@ options:
       description: "The Decoding output template to use in regexp vaultless tokenization"
       type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     description:
       description: "Description of the object"
@@ -41,9 +41,6 @@ options:
     encryption_key_name:
       description: "AES key name to use in vaultless tokenization"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
       description: "Tokenizer name"
       type: str
@@ -94,7 +91,6 @@ argument_spec = {
     'description': {'type': 'str'},
     'encoding_template': {'type': 'str'},
     'encryption_key_name': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'pattern': {'type': 'str'},
     'tag': {'type': 'list', 'elements': 'str'},

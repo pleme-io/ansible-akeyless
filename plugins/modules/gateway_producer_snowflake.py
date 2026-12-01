@@ -32,31 +32,16 @@ options:
     account_username:
       description: "Database Username"
       type: str
-    auth_mode:
-      description: "The authentication mode for the temporary user [password/key]"
-      type: str
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     db_name:
       description: "Database name"
       type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
-    key_algo:
-      description: ""
+      description: "Protection from accidental deletion of this item"
       type: str
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     private_key:
       description: "RSA Private key (base64 encoded)"
       type: str
@@ -67,7 +52,7 @@ options:
       description: "User role"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -104,14 +89,9 @@ argument_spec = {
     'account': {'type': 'str'},
     'account_password': {'type': 'str'},
     'account_username': {'type': 'str'},
-    'auth_mode': {'type': 'str'},
-    'custom_username_template': {'type': 'str'},
     'db_name': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
-    'key_algo': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'private_key': {'type': 'str'},
     'private_key_passphrase': {'type': 'str'},
     'role': {'type': 'str'},

@@ -24,10 +24,10 @@ options:
       choices: ["present", "absent"]
       default: present
     activate_keys_on_creation:
-      description: "If set to 'true', newly created keys on the client will be set to an 'active' state"
+      description: ""
       type: str
     certificate_ttl:
-      description: "Client certificate TTL in days"
+      description: ""
       type: int
     name:
       description: "Client name"

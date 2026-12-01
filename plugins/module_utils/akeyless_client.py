@@ -582,25 +582,6 @@ def drift_to_diff(
     }
 
 
-def _present_only_required(
-    argument_spec: ArgumentSpec,
-    delete_model: str,
-    read_key: str = "name",
-) -> Tuple[ArgumentSpec, List[Tuple[str, str, List[str]]]]:
-    accepted: FrozenSet[str] = frozenset()
-    if HAS_AKEYLESS:
-        accepted = _model_accepted_kwargs(delete_model) or frozenset()
-    spec: ArgumentSpec = {}
-    demoted: List[str] = []
-    for key, opts in argument_spec.items():
-        if opts.get("required") and key != read_key and key not in accepted:
-            spec[key] = {k: v for k, v in opts.items() if k != "required"}
-            demoted.append(key)
-        else:
-            spec[key] = opts
-    return spec, ([("state", "present", demoted)] if demoted else [])
-
-
 @lifecycle_helper
 def run_standard_crud(
     argument_spec: ArgumentSpec,
@@ -668,12 +649,9 @@ def run_standard_crud(
     """
     from ansible.module_utils.basic import AnsibleModule
 
-    spec, present_required = _present_only_required(
-        argument_spec, sdk_delete[0], read_key)
-    gates = list(required_if or []) + present_required
-    module_kwargs = {"argument_spec": spec, "supports_check_mode": True}
-    if gates:
-        module_kwargs["required_if"] = gates
+    module_kwargs = {"argument_spec": argument_spec, "supports_check_mode": True}
+    if required_if:
+        module_kwargs["required_if"] = required_if
     module = AnsibleModule(**module_kwargs)
 
     client, token = get_client(module)

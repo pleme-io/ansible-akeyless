@@ -26,28 +26,16 @@ options:
     allow_user_extend_session:
       description: "AllowUserExtendSession"
       type: int
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    fixed_user_claim_keyname:
-      description: "For externally provided users, denotes the key-name of IdP claim to extract the username from (relevant only for fixed-user-only=true)"
+      description: "Protection from accidental deletion of this item"
       type: str
     fixed_user_only:
-      description: "Allow access using externally (IdP) provided username [true/false]"
+      description: "Fixed user"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
@@ -66,14 +54,8 @@ options:
     rdp_user_groups:
       description: "Groups"
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
-    secure_access_rd_gateway_server:
-      description: "RD Gateway server"
-      type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -108,21 +90,15 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'allow_user_extend_session': {'type': 'int'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'fixed_user_claim_keyname': {'type': 'str'},
     'fixed_user_only': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
     'rdp_admin_name': {'type': 'str'},
     'rdp_admin_pwd': {'type': 'str'},
     'rdp_host_name': {'type': 'str'},
     'rdp_host_port': {'type': 'str'},
     'rdp_user_groups': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
-    'secure_access_rd_gateway_server': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

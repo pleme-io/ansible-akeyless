@@ -23,18 +23,8 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
-      type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
-    mssql_allowed_db_names:
-      description: "CSV of allowed DB names for runtime selection when getting the secret value.
-Empty => use target DB only; '*' => any DB allowed; One or more names => user must choose from this list"
+      description: "Protection from accidental deletion of this item"
       type: str
     mssql_create_statements:
       description: "MSSQL Creation statements"
@@ -58,20 +48,14 @@ Empty => use target DB only; '*' => any DB allowed; One or more names => user mu
       description: "MSSQL Username"
       type: str
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
-    secure_access_delay:
-      description: "The delay duration, in seconds, to wait after generating just-in-time credentials. Accepted range: 0-120 seconds"
-      type: int
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -102,10 +86,7 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
-    'mssql_allowed_db_names': {'type': 'str'},
     'mssql_create_statements': {'type': 'str'},
     'mssql_dbname': {'type': 'str'},
     'mssql_host': {'type': 'str'},
@@ -114,9 +95,7 @@ argument_spec = {
     'mssql_revocation_statements': {'type': 'str'},
     'mssql_username': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'secure_access_delay': {'type': 'int'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

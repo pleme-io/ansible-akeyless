@@ -38,33 +38,18 @@ options:
     cassandra_username:
       description: "Cassandra superuser username"
       type: str
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
-    ssl:
-      description: "Enable/Disable SSL [true/false]"
-      type: bool
-    ssl_certificate:
-      description: "SSL CA certificate in base64 encoding generated from a trusted Certificate Authority (CA)"
-      type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -100,14 +85,9 @@ argument_spec = {
     'cassandra_password': {'type': 'str'},
     'cassandra_port': {'type': 'str'},
     'cassandra_username': {'type': 'str'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'ssl': {'type': 'bool'},
-    'ssl_certificate': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

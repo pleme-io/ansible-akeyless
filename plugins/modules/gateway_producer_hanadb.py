@@ -23,11 +23,8 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
-    custom_username_template:
-      description: "Customize how temporary usernames are generated using go template"
-      type: str
     delete_protection:
-      description: "Protection from accidental deletion of this object [true/false]"
+      description: "Protection from accidental deletion of this item"
       type: str
     hana_dbname:
       description: "HanaDb Name"
@@ -50,21 +47,15 @@ options:
     hanadb_username:
       description: "HanaDb Username"
       type: str
-    item_custom_fields:
-      description: "Additional custom fields to associate with the item"
-      type: dict
     name:
-      description: "Dynamic secret name"
+      description: "Producer name"
       type: str
       required: true
-    password_length:
-      description: "The length of the password to be generated"
-      type: str
     producer_encryption_key_name:
       description: "Dynamic producer encryption key"
       type: str
     tags:
-      description: "Add tags attached to this object"
+      description: "List of the tags attached to this secret"
       type: list
       elements: str
     target_name:
@@ -95,7 +86,6 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
-    'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
     'hana_dbname': {'type': 'str'},
     'hanadb_create_statements': {'type': 'str'},
@@ -104,9 +94,7 @@ argument_spec = {
     'hanadb_port': {'type': 'str'},
     'hanadb_revocation_statements': {'type': 'str'},
     'hanadb_username': {'type': 'str'},
-    'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
-    'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},

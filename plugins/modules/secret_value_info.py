@@ -36,7 +36,8 @@ accessibility:
   type: str
   returned: success
 ignore_cache:
-  description: "Retrieve the Secret value without checking the Gateway's cache [true/false]. This flag is only relevant when using the RestAPI"
+  description: "Ignore Cache
+Retrieve the Secret value without checking the Gateway's cache [true/false]. This flag is only relevant when using the RestAPI"
   type: str
   returned: success
 pretty_print:
@@ -44,7 +45,7 @@ pretty_print:
   type: bool
   returned: success
 version:
-  description: "Secret version, if negative value N is provided the last N versions will return (maximum 20)"
+  description: "Secret version"
   type: int
   returned: success
 '''

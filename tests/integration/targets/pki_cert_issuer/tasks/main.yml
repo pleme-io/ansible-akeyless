@@ -8,10 +8,11 @@
 
   tasks:
     - name: Create pki_cert_issuer
-      drzln0.akeyless.pki_cert_issuer:
+      pki_cert_issuer:
         state: present
         name: "test_value"
-        ttl: "test_value"
+        signer_key_name: "test_value"
+        ttl: 1
       register: create_result
 
     - name: Verify creation
@@ -20,17 +21,19 @@
           - create_result.changed
 
     - name: Create pki_cert_issuer (idempotent)
-      drzln0.akeyless.pki_cert_issuer:
+      pki_cert_issuer:
         state: present
         name: "test_value"
-        ttl: "test_value"
+        signer_key_name: "test_value"
+        ttl: 1
       register: idempotent_result
 
     - name: Delete pki_cert_issuer
-      drzln0.akeyless.pki_cert_issuer:
+      pki_cert_issuer:
         state: absent
         name: "test_value"
-        ttl: "test_value"
+        signer_key_name: "test_value"
+        ttl: 1
       register: delete_result
 
     - name: Verify deletion
