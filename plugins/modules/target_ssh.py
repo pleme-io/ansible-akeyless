@@ -101,6 +101,7 @@ def main():
         sdk_update=("TargetUpdateSsh", "target_update_ssh"),
         sdk_delete=("TargetDelete", "target_delete"),
         sdk_read=("TargetGet", "target_get"),
+        required_if=[("state", "present", ["private_key", "ssh_password"], True)],
     )
 
 
