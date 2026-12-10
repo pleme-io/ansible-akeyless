@@ -1,0 +1,27 @@
+name: regen
+on:
+  workflow_dispatch:
+    inputs:
+      spec_sha:
+        description: 'The akeylesslabs/akeyless-go commit to regenerate from.'
+        type: string
+        required: true
+      release:
+        description: 'The API release it belongs to.'
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  regen:
+    uses: pleme-io/substrate/.github/workflows/factory-regen.yml@main
+    with:
+      spec_sha: ${{ inputs.spec_sha }}
+      release: ${{ inputs.release }}
+      source-ref: github:pleme-io/akeyless-terraform-resources
+      commands: '[["nix","run","github:pleme-io/iac-forge-cli","--","generate","--backend","ansible","--spec","@SPEC_FILE@","--resources","@SOURCE@/resources","--provider","@SOURCE@/provider.toml","--data-sources","@SOURCE@/data_sources","--output","."]]'
+    secrets:
+      app-id: ${{ secrets.FACTORY_APP_ID }}
+      app-private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
