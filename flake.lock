@@ -3466,11 +3466,11 @@
         "substrate": "substrate"
       },
       "locked": {
-        "lastModified": 1796878067,
-        "narHash": "sha256-A9h/DsQpab4H23KMXAOUmWgnQOzuRh+Os/3IycJcT54=",
+        "lastModified": 1796891240,
+        "narHash": "sha256-v24rOoy7vdDO0z9L4BkLHaaAJfbpIK9paeC+2zZO2Rw=",
         "owner": "pleme-io",
         "repo": "iac-forge-cli",
-        "rev": "0c389e224a5a334ec8ce38cc4cd668e2ef07b2e2",
+        "rev": "cd04cb53dce212ae55c8f76cd760b5665cb9765f",
         "type": "github"
       },
       "original": {
