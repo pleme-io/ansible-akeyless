@@ -12,9 +12,14 @@
     # wrapper assumes the binary is on PATH).
     tatara-lisp.url = "github:pleme-io/tatara-lisp";
     tatara-lisp.inputs.nixpkgs.follows = "nixpkgs";
+    iac-forge-cli.url = "github:pleme-io/iac-forge-cli";
+    akeyless-terraform-resources = {
+      url = "github:pleme-io/akeyless-terraform-resources";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, flake-utils, substrate, tatara-lisp, ... }:
+  outputs = { self, nixpkgs, flake-utils, substrate, tatara-lisp, iac-forge-cli, akeyless-terraform-resources, ... }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
@@ -42,6 +47,26 @@
           license = [ "MIT" ];
           minAnsibleVersion = "2.14.0";
           tataraScript = tatara-lisp.packages.${system}.tatara-script;
+        };
+
+        published = pkgs.fetchurl {
+          url = "https://galaxy.ansible.com/download/drzln0-akeyless-0.2.20.tar.gz";
+          sha256 = "a804c794c681778342d415e38ca5749d41b7d26beeeeb65a995a19313fe96baa";
+        };
+
+        publishedTree = pkgs.runCommand "drzln0-akeyless-0.2.20" { } ''
+          mkdir -p $out && tar -xzf ${published} -C $out
+        '';
+
+        surface = iac-forge-cli.lib.surface {
+          inherit pkgs;
+          backend = "ansible";
+          source = akeyless-terraform-resources;
+          src = self;
+          dataSources = "data_sources";
+          seams = [ "galaxy.yml" "README.md" ];
+          baseline = publishedTree;
+          waivers = ./surface-waivers.json;
         };
 
         pythonEnv = pkgs.python3.withPackages (ps: with ps; [
@@ -129,11 +154,18 @@
             mock = mockCheck;
             sanity = sanityCheck;
             openapi = openapiCheck;
+            generation = surface.check;
+            surface = surface.surface;
           };
 
           # Umbrella release app: run all checks, build, then publish iff
           # the Galaxy token is in env. CI calls this single entry point.
           apps = base.apps // {
+            generate = surface.app;
+            iac-forge = {
+              type = "app";
+              program = "${iac-forge-cli.packages.${system}.default}/bin/iac-forge";
+            };
             release = {
               type = "app";
               program = toString (pkgs.writeShellScript "drzln0-akeyless-release" ''

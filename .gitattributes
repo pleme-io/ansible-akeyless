@@ -1,0 +1,7 @@
+iac-forge.lock linguist-generated=true
+plugins/modules/*.py linguist-generated=true
+plugins/module_utils/akeyless_client.py linguist-generated=true
+meta/runtime.yml linguist-generated=true
+tests/integration/targets/*/tasks/main.yml linguist-generated=true
+plugins/modules/secret_to_file.py -linguist-generated
+plugins/modules/dynamic_secret_oracle.py -linguist-generated

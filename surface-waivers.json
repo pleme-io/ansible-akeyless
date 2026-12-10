@@ -1,0 +1,7 @@
+[
+  {
+    "kind": "restriction-added",
+    "path": ["module:target_ssh", "@constraints"],
+    "reason": "0.2.21 restores the credential one-of that the 12f596b regeneration dropped: state=present needs private_key or ssh_password, which the API already refused without one (22677f0)."
+  }
+]

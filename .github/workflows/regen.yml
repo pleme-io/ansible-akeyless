@@ -21,7 +21,7 @@ jobs:
       spec_sha: ${{ inputs.spec_sha }}
       release: ${{ inputs.release }}
       source-ref: github:pleme-io/akeyless-terraform-resources
-      commands: '[["nix","run","github:pleme-io/iac-forge-cli","--","generate","--backend","ansible","--spec","@SPEC_FILE@","--resources","@SOURCE@/resources","--provider","@SOURCE@/provider.toml","--data-sources","@SOURCE@/data_sources","--output","."]]'
+      commands: '[["nix","run",".#iac-forge","--","generate","--backend","ansible","--spec","@SPEC_FILE@","--resources","@SOURCE@/resources","--provider","@SOURCE@/provider.toml","--data-sources","@SOURCE@/data_sources","--output",".","--stamp","--lock","iac-forge.lock","--seam","galaxy.yml","--seam","README.md"]]'
     secrets:
       app-id: ${{ secrets.FACTORY_APP_ID }}
       app-private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
