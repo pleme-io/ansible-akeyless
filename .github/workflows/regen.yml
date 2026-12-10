@@ -20,6 +20,7 @@ jobs:
     with:
       spec_sha: ${{ inputs.spec_sha }}
       release: ${{ inputs.release }}
+      spec-repo: akeylesslabs/akeyless-go
       source-ref: github:pleme-io/akeyless-terraform-resources
       commands: '[["nix","run",".#iac-forge","--","generate","--backend","ansible","--spec","@SPEC_FILE@","--resources","@SOURCE@/resources","--provider","@SOURCE@/provider.toml","--data-sources","@SOURCE@/data_sources","--output",".","--stamp","--lock","iac-forge.lock","--seam","galaxy.yml","--seam","README.md"]]'
     secrets:
