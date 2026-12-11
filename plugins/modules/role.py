@@ -27,6 +27,12 @@ options:
     analytics_access:
       description: "Allow this role to view analytics"
       type: str
+    approve_access_request:
+      description: "Allow this role to approve Access Requests for items. Currently only 'none',
+'scoped' and 'all' values are supported. The tier controls how broadly the
+approver may list Auth Methods; neither tier lets them grant permissions they
+do not already hold on the requested item or target."
+      type: str
     ara_reports_access:
       description: "Allow this role to view Agentic Runtime Authority Dashboard. Currently only 'none', 'scoped',
 'all' values are supported."
@@ -71,6 +77,10 @@ values are supported."
     sra_reports_access:
       description: "Allow this role to view SRA reports"
       type: str
+    unlock_secrets:
+      description: "Allow this role to force-unlock locked secrets. Currently only 'none', 'scoped' and 'all'
+values are supported."
+      type: str
     usage_reports_access:
       description: "Allow this role to view Usage Report. Currently only 'none' and
 'all' values are supported."
@@ -98,6 +108,7 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'analytics_access': {'type': 'str'},
+    'approve_access_request': {'type': 'str'},
     'ara_reports_access': {'type': 'str'},
     'audit_access': {'type': 'str'},
     'comment': {'type': 'str'},
@@ -111,6 +122,7 @@ argument_spec = {
     'name': {'type': 'str', 'required': True},
     'reverse_rbac_access': {'type': 'str'},
     'sra_reports_access': {'type': 'str'},
+    'unlock_secrets': {'type': 'str'},
     'usage_reports_access': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

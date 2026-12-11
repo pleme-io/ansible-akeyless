@@ -33,12 +33,24 @@ options:
     hosts:
       description: "Hosts for the linked target"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
+    max_versions:
+      description: "Set the maximum number of versions, limited by the account settings defaults."
+      type: str
     name:
       description: "Target name"
       type: str
       required: true
     parent_target_name:
       description: "Parent target name to link to"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     type:
       description: "Specifies the hosts type, relevant only when working without parent target"
@@ -68,8 +80,12 @@ argument_spec = {
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'hosts': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
+    'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'parent_target_name': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'type': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

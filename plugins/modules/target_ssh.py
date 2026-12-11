@@ -24,6 +24,9 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
@@ -35,6 +38,12 @@ options:
       type: str
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
@@ -51,6 +60,9 @@ options:
       type: str
     private_key_password:
       description: "SSH private key passphrase"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     ssh_password:
       description: "SSH password"
@@ -80,15 +92,19 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'host': {'type': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'port': {'type': 'str'},
     'private_key': {'type': 'str', 'no_log': True},
     'private_key_password': {'type': 'str', 'no_log': True},
+    'rotate_on_unlock': {'type': 'str'},
     'ssh_password': {'type': 'str', 'no_log': True},
     'ssh_username': {'type': 'str'},
     'gateway_url': {'type': 'str'},

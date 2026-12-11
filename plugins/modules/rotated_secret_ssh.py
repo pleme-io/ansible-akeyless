@@ -28,13 +28,7 @@ options:
       description: ""
       type: str
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-When false, user-defined input/output rules are stored but not enforced;
-the base security validation still runs.
-
-AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
-its wire value (see akl.OptionalBool) so an explicit false survives the
-curl-proxy relay instead of being dropped like a default-false bool flag."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     authentication_credentials:
       description: "Credentials to connect with: use-user-creds or use-target-creds"
@@ -42,17 +36,26 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
     auto_rotate:
       description: "Whether to automatically rotate every rotation-interval days [true/false]"
       type: str
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
     description:
       description: "Description of the object"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     host_provider:
       description: "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items."
       type: str
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     key:
@@ -67,6 +70,12 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
     lock_during_sra_session:
       description: "Lock this secret for read/update while an SRA session is active"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Maximum number of versions"
       type: str
@@ -75,7 +84,7 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
@@ -86,6 +95,9 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
     rotate_after_disconnect:
       description: "Rotate after SRA session ends [true/false]"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     rotated_password:
       description: "Rotated-username password (relevant only for rotator-type=password)"
@@ -117,8 +129,8 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       description: "Specify target type. Options are ssh or rdp"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     tags:
       description: "Tags for the rotated secret"
       type: list
@@ -169,20 +181,26 @@ argument_spec = {
     'ara_enabled': {'type': 'bool'},
     'authentication_credentials': {'type': 'str'},
     'auto_rotate': {'type': 'str'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'host_provider': {'type': 'str'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'key': {'type': 'str'},
     'key_algorithm': {'type': 'str'},
     'key_data_base64': {'type': 'str', 'no_log': True},
     'lock_during_sra_session': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'output_rule': {'type': 'list', 'elements': 'str'},
     'password_length': {'type': 'str'},
     'public_key_remote_path': {'type': 'str'},
     'rotate_after_disconnect': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'rotated_password': {'type': 'str', 'no_log': True},
     'rotated_username': {'type': 'str'},
     'rotation_event_in': {'type': 'list', 'elements': 'str'},
@@ -192,7 +210,7 @@ argument_spec = {
     'rotator_type': {'type': 'str', 'required': True},
     'same_password': {'type': 'str'},
     'secure_access_target_type': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str', 'required': True},

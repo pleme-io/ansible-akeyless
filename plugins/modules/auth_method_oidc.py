@@ -65,6 +65,9 @@ options:
     force_sub_claims:
       description: "Force sub-claims enforcement"
       type: bool
+    gateway_url:
+      description: "Akeyless Gateway URL (Configuration Management port). Relevant only when working with Gateway mode"
+      type: str
     gw_bound_ips:
       description: "Gateway CIDR whitelist"
       type: list
@@ -79,6 +82,10 @@ options:
       description: "Auth Method name"
       type: str
       required: true
+    owner:
+      description: "Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+and pass an empty value to clear it"
+      type: str
     product_type:
       description: "Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]"
       type: list
@@ -89,6 +96,18 @@ options:
       elements: str
     required_scopes_prefix:
       description: "Prefix for required scopes"
+      type: str
+    scim_bearer_access_id:
+      description: "Access ID of the API Key auth method the IdP uses as the SCIM bearer"
+      type: str
+    scim_enabled:
+      description: "Enable SCIM provisioning for this auth method [true/false]"
+      type: str
+    scim_endpoint:
+      description: "Where the IdP reaches the SCIM endpoint [public/private]. public is served by Akeyless, private by your own Akeyless Gateway"
+      type: str
+    scim_gateway_url:
+      description: "URL of the Akeyless Gateway that serves the SCIM endpoint to the IdP, for example https://gateway.example.com:8000. Required for the private endpoint"
       type: str
     subclaims_delimiters:
       description: "Delimiters for subclaim splitting"
@@ -132,13 +151,19 @@ argument_spec = {
     'description': {'type': 'str'},
     'expiration_event_in': {'type': 'list', 'elements': 'str'},
     'force_sub_claims': {'type': 'bool'},
+    'gateway_url': {'type': 'str'},
     'gw_bound_ips': {'type': 'list', 'elements': 'str'},
     'issuer': {'type': 'str'},
     'jwt_ttl': {'type': 'int'},
     'name': {'type': 'str', 'required': True},
+    'owner': {'type': 'str'},
     'product_type': {'type': 'list', 'elements': 'str'},
     'required_scopes': {'type': 'list', 'elements': 'str'},
     'required_scopes_prefix': {'type': 'str'},
+    'scim_bearer_access_id': {'type': 'str'},
+    'scim_enabled': {'type': 'str'},
+    'scim_endpoint': {'type': 'str'},
+    'scim_gateway_url': {'type': 'str'},
     'subclaims_delimiters': {'type': 'list', 'elements': 'str'},
     'unique_identifier': {'type': 'str', 'required': True},
     'gateway_url': {'type': 'str'},

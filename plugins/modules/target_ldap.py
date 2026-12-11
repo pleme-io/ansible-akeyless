@@ -32,6 +32,9 @@ options:
       description: "LDAP bind DN password"
       type: str
       required: true
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
@@ -48,6 +51,12 @@ options:
       description: "LDAP server URL (e.g., ldap://host:389)"
       type: str
       required: true
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -55,6 +64,9 @@ options:
       description: "Target name"
       type: str
       required: true
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
+      type: str
     server_type:
       description: "Set Ldap server type, Options:[OpenLDAP, ActiveDirectory]. Default is OpenLDAP"
       type: str
@@ -85,13 +97,17 @@ argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'bind_dn': {'type': 'str', 'required': True},
     'bind_dn_password': {'type': 'str', 'required': True, 'no_log': True},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'key': {'type': 'str'},
     'ldap_ca_cert': {'type': 'str'},
     'ldap_url': {'type': 'str', 'required': True},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
+    'rotate_on_unlock': {'type': 'str'},
     'server_type': {'type': 'str'},
     'token_expiration': {'type': 'str'},
     'gateway_url': {'type': 'str'},

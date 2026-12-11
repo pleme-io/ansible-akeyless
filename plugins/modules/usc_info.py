@@ -31,6 +31,10 @@ EXAMPLES = r'''
 '''
 
 RETURN = r'''
+aws_account_id:
+  description: "The AWS account ID to list secrets from. Required when the connector spans multiple account IDs."
+  type: str
+  returned: success
 gcp_project_id:
   description: "The GCP project to list secrets from (GCP only). Required when the connector spans multiple projects or uses folder/organization scope."
   type: str
@@ -40,11 +44,19 @@ object_type:
   type: str
   returned: success
 page_size:
-  description: "Optional: number of items requested per response (Azure KV). When set, response may include next_token"
+  description: "Optional: number of items requested per response. When set, response may include next_token"
   type: int
   returned: success
 page_token:
   description: "Optional: continuation token returned by a previous usc list --page-size call"
+  type: str
+  returned: success
+region:
+  description: "The AWS region to list secrets from (AWS only). If empty, the target's region is used."
+  type: str
+  returned: success
+search:
+  description: "Search query used to match secret names and paths."
   type: str
   returned: success
 '''

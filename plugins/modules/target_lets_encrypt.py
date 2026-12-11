@@ -33,8 +33,21 @@ options:
     description:
       description: "Target description"
       type: str
+    dns_propagation_wait:
+      description: "Fixed wait after TXT publish (e.g. 30s, 2m). If omitted with pre-check on, no extra sleep (polling only). If omitted with --dns-skip-precheck, gateway uses 30s. DNS challenge only"
+      type: str
+    dns_resolvers:
+      description: "Custom DNS resolvers (ip:port) for DNS-01. Repeat for multiple. If omitted, Lego uses /etc/resolv.conf or Google Public DNS. DNS challenge only"
+      type: list
+      elements: str
+    dns_skip_precheck:
+      description: "Skip DNS TXT pre-check before CA validation. If --dns-propagation-wait is omitted and this flag is set, gateway waits 30s before CA validation. DNS challenge only"
+      type: bool
     dns_target_creds:
       description: "Name of existing cloud target for DNS credentials. Required when acme-challenge=dns. Supported: AWS, Azure, GCP, Cloudflare targets"
+      type: str
+    dns_timeout:
+      description: "Per-query DNS lookup timeout during pre-check (e.g. 10s), not total poll time. If omitted with pre-check on, Lego library default applies (10s per query on Linux). Ignored when --dns-skip-precheck is set. DNS challenge only"
       type: str
     dns_zone:
       description: "Cloudflare DNS zone identifier.
@@ -57,6 +70,12 @@ Required when dns-target-creds points to AWS target"
     lets_encrypt_url:
       description: ""
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -66,6 +85,9 @@ Required when dns-target-creds points to AWS target"
       required: true
     resource_group:
       description: "Azure resource group name. Required when dns-target-creds points to Azure target"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     timeout:
       description: ""
@@ -95,16 +117,23 @@ argument_spec = {
     'acme_challenge': {'type': 'str'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'dns_propagation_wait': {'type': 'str'},
+    'dns_resolvers': {'type': 'list', 'elements': 'str'},
+    'dns_skip_precheck': {'type': 'bool'},
     'dns_target_creds': {'type': 'str'},
+    'dns_timeout': {'type': 'str'},
     'dns_zone': {'type': 'str'},
     'email': {'type': 'str', 'required': True},
     'gcp_project': {'type': 'str'},
     'hosted_zone': {'type': 'str'},
     'key': {'type': 'str'},
     'lets_encrypt_url': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'resource_group': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'timeout': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

@@ -25,13 +25,7 @@ options:
       choices: ["present", "absent"]
       default: present
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-When false, user-defined input/output rules are stored but not enforced;
-the base security validation still runs.
-
-AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
-its wire value (see akl.OptionalBool) so an explicit false survives the
-curl-proxy relay instead of being dropped like a default-false bool flag."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     audience:
       description: "Token audience for Splunk token creation (required for rotator-type=token)"
@@ -42,12 +36,21 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
     auto_rotate:
       description: "Whether to automatically rotate every rotation-interval days [true/false]"
       type: str
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
     description:
       description: "Description of the object"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     expiration_date:
       description: "Token expiration date in YYYY-MM-DD format (required for rotator-type=token when manual rotation is selected and no existing token is provided). Time will be set to 00:00 UTC."
       type: str
@@ -58,11 +61,17 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       description: "Splunk HEC input name to manage  (required for rotator-type=hec-token)"
       type: str
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     key:
       description: "Encryption key name for the secret value"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Maximum number of versions"
@@ -72,11 +81,14 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
       description: "Length of the password to be generated"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     rotated_password:
       description: "Rotated-username password (relevant only for rotator-type=password)"
@@ -99,8 +111,8 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
       required: true
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     splunk_token:
       description: "Current Splunk authentication token to store (relevant only for rotator-type=token). If not provided, a new token will be created in Splunk."
       type: str
@@ -153,24 +165,30 @@ argument_spec = {
     'audience': {'type': 'str'},
     'authentication_credentials': {'type': 'str'},
     'auto_rotate': {'type': 'str'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'expiration_date': {'type': 'str'},
     'hec_token': {'type': 'str'},
     'hec_token_name': {'type': 'str'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'output_rule': {'type': 'list', 'elements': 'str'},
     'password_length': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'rotated_password': {'type': 'str', 'no_log': True},
     'rotated_username': {'type': 'str'},
     'rotation_event_in': {'type': 'list', 'elements': 'str'},
     'rotation_hour': {'type': 'int'},
     'rotation_interval': {'type': 'str'},
     'rotator_type': {'type': 'str', 'required': True},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'splunk_token': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str', 'required': True},

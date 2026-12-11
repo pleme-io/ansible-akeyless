@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "spec": "2fd5eb19cfc4c3d62e4201f35f718eee97d9e510",
+  "entries": [
+    {
+      "location": "/components/schemas/StringOrBool",
+      "kind": "schema_removed",
+      "removed_in": "v5.0.46",
+      "since": "2026-12-10",
+      "value": {
+        "description": "StringOrBool accepts JSON strings, booleans, and numbers for backward\ncompatibility with older SDK versions that send boolean values for\nrotate-after-disconnect.",
+        "type": "string",
+        "x-go-package": "akeyless.io/akeyless-main-repo/go/src/client"
+      }
+    },
+    {
+      "location": "/components/schemas/GenerateIntermediateCAOutput/properties/scep_url",
+      "kind": "property_removed",
+      "removed_in": "v5.0.46",
+      "since": "2026-12-10",
+      "value": {
+        "type": "string",
+        "x-go-name": "ScepURL"
+      }
+    },
+    {
+      "location": "/components/schemas/dynamicSecretCreateAws/properties/enable-admin-rotation",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": false,
+        "description": "Automatic admin credentials rotation",
+        "type": "boolean",
+        "x-go-name": "AutomaticAdminCredsRotation"
+      }
+    },
+    {
+      "location": "/components/schemas/dynamicSecretUpdateAws/properties/enable-admin-rotation",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": false,
+        "description": "Automatic admin credentials rotation",
+        "type": "boolean",
+        "x-go-name": "AutomaticAdminCredsRotation"
+      }
+    },
+    {
+      "location": "/components/schemas/GenerateIntermediateCAOutput/properties/certificate_name",
+      "kind": "property_removed",
+      "removed_in": "v5.0.46",
+      "since": "2026-12-10",
+      "value": {
+        "type": "string",
+        "x-go-name": "CertificateName"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayCreateProducerAws/properties/enable-admin-rotation",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": false,
+        "description": "Automatic admin credentials rotation",
+        "type": "boolean",
+        "x-go-name": "AutomaticAdminCredsRotation"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateProducerAws/properties/enable-admin-rotation",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": false,
+        "description": "Automatic admin credentials rotation",
+        "type": "boolean",
+        "x-go-name": "AutomaticAdminCredsRotation"
+      }
+    },
+    {
+      "location": "/components/schemas/dynamicSecretCreateAws/properties/admin-rotation-interval-days",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": 0,
+        "description": "Admin credentials rotation interval (days)",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AdminCredsRotationInterval"
+      }
+    },
+    {
+      "location": "/components/schemas/dynamicSecretUpdateAws/properties/admin-rotation-interval-days",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": 0,
+        "description": "Admin credentials rotation interval (days)",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AdminCredsRotationInterval"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayCreateProducerAws/properties/admin-rotation-interval-days",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": 0,
+        "description": "Admin credentials rotation interval (days)",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AdminCredsRotationInterval"
+      }
+    },
+    {
+      "location": "/components/schemas/gatewayUpdateProducerAws/properties/admin-rotation-interval-days",
+      "kind": "property_removed",
+      "removed_in": "v5.0.42",
+      "since": "2026-12-10",
+      "value": {
+        "default": 0,
+        "description": "Admin credentials rotation interval (days)",
+        "format": "int64",
+        "type": "integer",
+        "x-go-name": "AdminCredsRotationInterval"
+      }
+    }
+  ]
+}

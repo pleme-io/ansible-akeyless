@@ -29,6 +29,9 @@ options:
     filter_secret_value:
       description: "JQ expression to filter / transform the secret value"
       type: str
+    gcp_project_id:
+      description: "GCP project to sync the secret to. Relevant only for GCP USCs; must be a project available on the USC"
+      type: str
     name:
       description: "Rotated secret name"
       type: str
@@ -68,6 +71,7 @@ argument_spec = {
     'delete_remote': {'type': 'bool', 'aliases': ['DeleteRemote']},
     'environments': {'type': 'str'},
     'filter_secret_value': {'type': 'str'},
+    'gcp_project_id': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'namespace': {'type': 'str'},
     'remote_secret_name': {'type': 'str'},

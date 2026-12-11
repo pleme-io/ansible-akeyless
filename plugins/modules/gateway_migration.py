@@ -229,6 +229,9 @@ Examples: '80,443' or '80,443,8080-8090' or '443'"
     protection_key:
       description: "The name of the key that protects the classic key value (if empty, the account default key will be used)"
       type: str
+    schedule_sync:
+      description: "Runs the migration automatically on the specified schedule in UTC. Accepts standard cron syntax. Limited to at most once every 24 hours."
+      type: str
     si_auto_rotate:
       description: "Enable/Disable automatic/recurrent rotation for migrated secrets. Default is false: only manual rotation is allowed for migrated secrets. If set to true, this command should be combined with --si-rotation-interval and --si-rotation-hour parameters (Relevant only for Server Inventory migration)"
       type: str
@@ -263,7 +266,7 @@ Examples: '80,443' or '80,443,8080-8090' or '443'"
       type: str
       required: true
     target_name:
-      description: "Name of existing target to use to create the migration"
+      description: "Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)"
       type: str
     type:
       description: "Migration type (hashi/aws/gcp/k8s/azure_kv/conjur/active_directory/server_inventory/certificate)"
@@ -359,6 +362,7 @@ argument_spec = {
     'password_length': {'type': 'str'},
     'port_ranges': {'type': 'str'},
     'protection_key': {'type': 'str'},
+    'schedule_sync': {'type': 'str'},
     'si_auto_rotate': {'type': 'str'},
     'si_rotation_hour': {'type': 'int'},
     'si_rotation_interval': {'type': 'int'},

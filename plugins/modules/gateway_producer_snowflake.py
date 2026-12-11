@@ -34,8 +34,7 @@ options:
       description: "Database Username"
       type: str
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-Mirrors commands.AgenticRulesParams.AraEnabled."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     auth_mode:
       description: "The authentication mode for the temporary user [password/key]"
@@ -49,10 +48,14 @@ Mirrors commands.AgenticRulesParams.AraEnabled."
     delete_protection:
       description: "Protection from accidental deletion of this object [true/false]"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-cannot embed it (different package, different struct layout)."
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     item_custom_fields:
@@ -66,7 +69,7 @@ cannot embed it (different package, different struct layout)."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
@@ -82,8 +85,8 @@ cannot embed it (different package, different struct layout)."
       description: "User role"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     tags:
       description: "Add tags attached to this object"
       type: list
@@ -139,6 +142,8 @@ argument_spec = {
     'custom_username_template': {'type': 'str'},
     'db_name': {'type': 'str'},
     'delete_protection': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'item_custom_fields': {'type': 'dict'},
     'key_algo': {'type': 'str'},
@@ -148,7 +153,7 @@ argument_spec = {
     'private_key': {'type': 'str'},
     'private_key_passphrase': {'type': 'str'},
     'role': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'use_capital_letters': {'type': 'str'},

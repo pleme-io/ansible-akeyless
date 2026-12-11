@@ -42,6 +42,12 @@ options:
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -49,6 +55,9 @@ options:
       description: "Target name"
       type: str
       required: true
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
+      type: str
 '''
 
 EXAMPLES = r'''
@@ -77,8 +86,11 @@ argument_spec = {
     'github_app_private_key': {'type': 'str', 'no_log': True},
     'github_base_url': {'type': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
+    'rotate_on_unlock': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

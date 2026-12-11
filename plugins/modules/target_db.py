@@ -83,6 +83,12 @@ options:
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -108,8 +114,23 @@ options:
       description: "Target name"
       type: str
       required: true
+    oracle_failover_timeout:
+      description: "Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host."
+      type: int
     oracle_service_name:
       description: "Oracle service name"
+      type: str
+    oracle_standby_host:
+      description: "Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby."
+      type: str
+    oracle_standby_port:
+      description: ""
+      type: str
+    oracle_standby_remove:
+      description: "Remove the standby and return the target to Single Host mode (update only)."
+      type: bool
+    oracle_standby_service:
+      description: ""
       type: str
     oracle_wallet_login_type:
       description: "Oracle Wallet login type (password/mtls)"
@@ -128,6 +149,9 @@ options:
       type: str
     pwd:
       description: "Database password"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     skip_server_name_validation:
       description: "(Optional) Skip server name verification"
@@ -191,6 +215,8 @@ argument_spec = {
     'enable_mtls': {'type': 'bool'},
     'host': {'type': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'mongodb_atlas': {'type': 'bool'},
     'mongodb_atlas_api_private_key': {'type': 'str', 'no_log': True},
@@ -199,13 +225,19 @@ argument_spec = {
     'mongodb_default_auth_db': {'type': 'str'},
     'mongodb_uri_options': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
+    'oracle_failover_timeout': {'type': 'int'},
     'oracle_service_name': {'type': 'str'},
+    'oracle_standby_host': {'type': 'str'},
+    'oracle_standby_port': {'type': 'str'},
+    'oracle_standby_remove': {'type': 'bool'},
+    'oracle_standby_service': {'type': 'str'},
     'oracle_wallet_login_type': {'type': 'str'},
     'oracle_wallet_p12_file_data': {'type': 'str'},
     'oracle_wallet_sso_file_data': {'type': 'str'},
     'parent_target_name': {'type': 'str'},
     'port': {'type': 'str'},
     'pwd': {'type': 'str', 'no_log': True},
+    'rotate_on_unlock': {'type': 'str'},
     'skip_server_name_validation': {'type': 'str'},
     'snowflake_account': {'type': 'str'},
     'snowflake_api_private_key': {'type': 'str'},

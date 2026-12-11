@@ -25,8 +25,7 @@ options:
       choices: ["present", "absent"]
       default: present
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-Mirrors commands.AgenticRulesParams.AraEnabled."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     delete_protection:
       description: "Enable delete protection"
@@ -34,10 +33,14 @@ Mirrors commands.AgenticRulesParams.AraEnabled."
     description:
       description: "Description of the object"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-cannot embed it (different package, different struct layout)."
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     item_custom_fields:
@@ -48,7 +51,7 @@ cannot embed it (different package, different struct layout)."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     ping_administrative_port:
@@ -106,8 +109,8 @@ cannot embed it (different package, different struct layout)."
       description: "Dynamic producer encryption key"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     tags:
       description: "Tags for the producer"
       type: list
@@ -143,6 +146,8 @@ argument_spec = {
     'ara_enabled': {'type': 'bool'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
@@ -164,7 +169,7 @@ argument_spec = {
     'ping_signing_algo': {'type': 'str'},
     'ping_url': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'user_ttl': {'type': 'str'},

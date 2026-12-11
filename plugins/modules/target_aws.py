@@ -32,6 +32,9 @@ options:
       description: "AWS access key ID"
       type: str
       required: true
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Protection from accidental deletion of this object [true/false]"
       type: str
@@ -43,6 +46,12 @@ options:
       type: bool
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
@@ -56,6 +65,9 @@ options:
       type: str
     role_arn:
       description: "AWS IAM role identifier that Gateway will assume in your AWS account, relevant only when using external ID"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     session_token:
       description: "AWS session token (for temporary credentials)"
@@ -87,14 +99,18 @@ argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'access_key': {'type': 'str', 'required': True, 'no_log': True},
     'access_key_id': {'type': 'str', 'required': True, 'no_log': True},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'str'},
     'description': {'type': 'str'},
     'generate_external_id': {'type': 'bool'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'region': {'type': 'str'},
     'role_arn': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'session_token': {'type': 'str', 'no_log': True},
     'use_gw_cloud_identity': {'type': 'bool'},
     'gateway_url': {'type': 'str'},

@@ -25,13 +25,7 @@ options:
       choices: ["present", "absent"]
       default: present
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-When false, user-defined input/output rules are stored but not enforced;
-the base security validation still runs.
-
-AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
-its wire value (see akl.OptionalBool) so an explicit false survives the
-curl-proxy relay instead of being dropped like a default-false bool flag."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     authentication_credentials:
       description: "Credentials to connect with: use-user-creds or use-target-creds"
@@ -45,12 +39,24 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
     description:
       description: "Description of the object"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     key:
       description: "Encryption key name for the secret value"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Maximum number of versions"
@@ -60,11 +66,14 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
       description: "Length of the password to be generated"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     rotation_event_in:
       description: "How many days before the rotation of the item would you like to be notified"
@@ -77,8 +86,8 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       description: "Days between every automatic key rotation (1-365)"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     tags:
       description: "Tags for the rotated secret"
       type: list
@@ -126,16 +135,21 @@ argument_spec = {
     'auto_rotate': {'type': 'str'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'output_rule': {'type': 'list', 'elements': 'str'},
     'password_length': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'rotation_event_in': {'type': 'list', 'elements': 'str'},
     'rotation_hour': {'type': 'int'},
     'rotation_interval': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str', 'required': True},
     'use_capital_letters': {'type': 'str'},

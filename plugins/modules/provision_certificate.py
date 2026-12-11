@@ -29,6 +29,9 @@ options:
       description: "Certificate name"
       type: str
       required: true
+    target_name:
+      description: ""
+      type: str
 '''
 
 EXAMPLES = r'''
@@ -52,6 +55,7 @@ argument_spec = {
     'display_id': {'type': 'str'},
     'item_id': {'type': 'int'},
     'name': {'type': 'str', 'required': True},
+    'target_name': {'type': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},
     'access_key': {'type': 'str', 'no_log': True},

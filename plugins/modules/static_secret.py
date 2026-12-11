@@ -31,13 +31,7 @@ options:
       description: "Secret accessibility: regular or personal"
       type: str
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-When false, user-defined input/output rules are stored but not enforced;
-the base security validation still runs.
-
-AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes
-its wire value (see akl.OptionalBool) so an explicit false survives the
-curl-proxy relay instead of being dropped like a default-false bool flag."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     delete_protection:
       description: "Enable delete protection"
@@ -45,6 +39,12 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
     description:
       description: "Description of the object"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     format:
       description: "Secret format [text/json/key-value] (relevant only for type 'generic')"
       type: str
@@ -52,11 +52,17 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       description: "Host provider type [explicit/target], Default Host provider is explicit, Relevant only for SRA items."
       type: str
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     lock_during_sra_session:
       description: "Lock this secret for read/update while an SRA session is active"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
@@ -66,7 +72,7 @@ curl-proxy relay instead of being dropped like a default-false bool flag."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     protection_key:
@@ -114,10 +120,14 @@ argument_spec = {
     'ara_enabled': {'type': 'bool'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'format': {'type': 'str'},
     'host_provider': {'type': 'str'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'lock_during_sra_session': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'output_rule': {'type': 'list', 'elements': 'str'},

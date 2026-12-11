@@ -25,8 +25,7 @@ options:
       choices: ["present", "absent"]
       default: present
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-Mirrors commands.AgenticRulesParams.AraEnabled."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     cassandra_creation_statements:
       description: "Cassandra creation statements"
@@ -49,10 +48,14 @@ Mirrors commands.AgenticRulesParams.AraEnabled."
     delete_protection:
       description: "Protection from accidental deletion of this object [true/false]"
       type: str
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
+      type: bool
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-cannot embed it (different package, different struct layout)."
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     item_custom_fields:
@@ -63,7 +66,7 @@ cannot embed it (different package, different struct layout)."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
@@ -73,8 +76,8 @@ cannot embed it (different package, different struct layout)."
       description: "Dynamic producer encryption key"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     ssl:
       description: "Enable/Disable SSL [true/false]"
       type: bool
@@ -133,13 +136,15 @@ argument_spec = {
     'cassandra_username': {'type': 'str'},
     'custom_username_template': {'type': 'str'},
     'delete_protection': {'type': 'str'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
     'output_rule': {'type': 'list', 'elements': 'str'},
     'password_length': {'type': 'str'},
     'producer_encryption_key_name': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'ssl': {'type': 'bool'},
     'ssl_certificate': {'type': 'str'},
     'tags': {'type': 'list', 'elements': 'str'},

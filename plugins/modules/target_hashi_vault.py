@@ -24,6 +24,9 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
@@ -36,6 +39,12 @@ options:
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -47,6 +56,9 @@ options:
       description: "Comma-separated list of vault namespaces"
       type: list
       elements: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
+      type: str
     vault_token:
       description: "HashiCorp Vault token"
       type: str
@@ -72,13 +84,17 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'hashi_url': {'type': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'namespace': {'type': 'list', 'elements': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'vault_token': {'type': 'str', 'no_log': True},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

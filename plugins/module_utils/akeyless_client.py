@@ -583,6 +583,21 @@ def drift_to_diff(
     }
 
 
+NoopOptions = Optional[Dict[str, Dict[str, str]]]
+
+
+def sent_params(module: Any, noop: NoopOptions = None) -> Dict[str, Any]:
+    noop = noop or {}
+    for key, spec in noop.items():
+        if module.params.get(key) is not None:
+            module.deprecate(
+                msg=f"{key}: {spec.get('msg', 'deprecated, has no effect')}",
+                version=spec.get("version"),
+                collection_name=spec.get("collection_name"),
+            )
+    return {k: v for k, v in module.params.items() if k not in noop}
+
+
 def _present_only_required(
     argument_spec: ArgumentSpec,
     delete_model: str,
@@ -614,6 +629,7 @@ def run_standard_crud(
     required_if: RequiredIf = None,
     immutable: bool = False,
     idempotent: bool = False,
+    noop: NoopOptions = None,
 ) -> None:
     """Drive the full create/read/update/delete lifecycle for a
     standard-shape Akeyless resource module. Replaces the ~80 lines of
@@ -676,6 +692,7 @@ def run_standard_crud(
     if gates:
         module_kwargs["required_if"] = gates
     module = AnsibleModule(**module_kwargs)
+    params = sent_params(module, noop)
 
     client, token = get_client(module)
     state = module.params.get("state", "present")
@@ -708,7 +725,7 @@ def run_standard_crud(
             module.exit_json(changed=False, msg=f"{resource_label} already absent")
         if module.check_mode:
             module.exit_json(changed=True)
-        body = build_body(delete_model, dict(module.params, token=token))
+        body = build_body(delete_model, dict(params, token=token))
         result = call_api(module, client, delete_method, body)
         module.exit_json(changed=True, result=result)
 
@@ -716,7 +733,7 @@ def run_standard_crud(
     if current is None:
         if module.check_mode:
             module.exit_json(changed=True)
-        body = build_body(create_model, dict(module.params, token=token))
+        body = build_body(create_model, dict(params, token=token))
         result = call_api(module, client, create_method, body)
         module.exit_json(changed=True, result=result)
 
@@ -730,7 +747,7 @@ def run_standard_crud(
     # Otherwise -- only update if any desired field differs from what's
     # in the SDK Get response. Honest convergence: no drift => no API
     # call => changed=False.
-    drift = compute_diff(current, module.params, IDEMPOTENCY_IGNORE_KEYS)
+    drift = compute_diff(current, params, IDEMPOTENCY_IGNORE_KEYS)
     if not drift:
         module.exit_json(changed=False,
                          msg=f"{resource_label} already in desired state")
@@ -747,7 +764,7 @@ def run_standard_crud(
         )
     if module.check_mode:
         module.exit_json(changed=True, diff=diff)
-    body = build_body(update_model, dict(module.params, token=token))
+    body = build_body(update_model, dict(params, token=token))
     result = call_api(module, client, update_method, body)
     module.exit_json(changed=True, result=result, diff=diff)
 
@@ -757,6 +774,7 @@ def run_action_module(
     argument_spec: ArgumentSpec,
     sdk_call: SdkCallLike,
     supports_check_mode: bool = False,
+    noop: NoopOptions = None,
 ) -> None:
     """Drive a one-shot non-CRUD module. Replaces the run_action +
     main() boilerplate that the ~26 action modules (uid_generate_token,
@@ -780,9 +798,10 @@ def run_action_module(
         argument_spec=argument_spec,
         supports_check_mode=supports_check_mode,
     )
+    params = sent_params(module, noop)
     client, token = get_client(module)
     sdk_model, sdk_method = sdk_call
-    body = build_body(sdk_model, dict(module.params, token=token))
+    body = build_body(sdk_model, dict(params, token=token))
     result = call_api(module, client, sdk_method, body)
     module.exit_json(changed=True, result=result)
 
@@ -791,6 +810,7 @@ def run_action_module(
 def run_info_module(
     argument_spec: ArgumentSpec,
     sdk_call: SdkCallLike,
+    noop: NoopOptions = None,
 ) -> None:
     """Drive a read-only `*_info` module. Replaces the read_resource +
     main() boilerplate that the 25 info modules (role_info, items_info,
@@ -812,8 +832,9 @@ def run_info_module(
         argument_spec=argument_spec,
         supports_check_mode=True,
     )
+    params = sent_params(module, noop)
     client, token = get_client(module)
     sdk_model, sdk_method = sdk_call
-    body = build_body(sdk_model, dict(module.params, token=token))
+    body = build_body(sdk_model, dict(params, token=token))
     result = call_api(module, client, sdk_method, body) or {}
     module.exit_json(changed=False, result=result)

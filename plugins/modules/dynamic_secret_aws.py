@@ -28,11 +28,10 @@ options:
       description: "AWS access mode: iam_user or assume_role"
       type: str
     admin_rotation_interval_days:
-      description: "Admin credentials rotation interval in days"
+      description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Admin credentials rotation interval in days"
       type: int
     ara_enabled:
-      description: "Enable or disable Agentic Runtime Authority rule enforcement for this item.
-Mirrors commands.AgenticRulesParams.AraEnabled."
+      description: "Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item."
       type: bool
     aws_access_key_id:
       description: "AWS access key ID for the producer"
@@ -68,12 +67,16 @@ Mirrors commands.AgenticRulesParams.AraEnabled."
       description: "Description of the object"
       type: str
     enable_admin_rotation:
-      description: "Automatic admin credentials rotation"
+      description: "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10). Automatic admin credentials rotation"
+      type: bool
+    enable_agentic_runtime_authority:
+      description: "Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item."
+      type: bool
+    enable_ai_quorum:
+      description: "Deprecated, use update-item. Turns on AI Quorum checks for this item."
       type: bool
     input_rule:
-      description: "Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
-Mirrors commands.AgenticRulesParams — kept separate because ResourceDS
-cannot embed it (different package, different struct layout)."
+      description: "Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)"
       type: list
       elements: str
     item_custom_fields:
@@ -84,7 +87,7 @@ cannot embed it (different package, different struct layout)."
       type: str
       required: true
     output_rule:
-      description: "Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
+      description: "Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)"
       type: list
       elements: str
     password_length:
@@ -103,8 +106,8 @@ cannot embed it (different package, different struct layout)."
       description: "String of Key value session tags comma separated, relevant only for Assumed Role"
       type: str
     skip_dry_run:
-      description: "If set, dry-run will be skipped"
-      type: str
+      description: "If set, dry-run will be skipped [true/false]"
+      type: bool
     tags:
       description: "Tags for the producer"
       type: list
@@ -167,6 +170,8 @@ argument_spec = {
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'enable_admin_rotation': {'type': 'bool'},
+    'enable_agentic_runtime_authority': {'type': 'bool'},
+    'enable_ai_quorum': {'type': 'bool'},
     'input_rule': {'type': 'list', 'elements': 'str'},
     'item_custom_fields': {'type': 'dict'},
     'name': {'type': 'str', 'required': True},
@@ -176,7 +181,7 @@ argument_spec = {
     'region': {'type': 'str'},
     'secure_access_delay': {'type': 'int'},
     'session_tags': {'type': 'str'},
-    'skip_dry_run': {'type': 'str'},
+    'skip_dry_run': {'type': 'bool'},
     'tags': {'type': 'list', 'elements': 'str'},
     'target_name': {'type': 'str'},
     'transitive_tag_keys': {'type': 'str'},
@@ -200,6 +205,7 @@ def main():
         sdk_update=("DynamicSecretUpdateAws", "dynamic_secret_update_aws"),
         sdk_delete=("DynamicSecretDelete", "dynamic_secret_delete"),
         sdk_read=("DynamicSecretGet", "dynamic_secret_get"),
+        noop={"admin_rotation_interval_days": {'msg': "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)", 'version': "v5.0.42", 'collection_name': "drzln0.akeyless"}, "enable_admin_rotation": {'msg': "deprecated, has no effect: removed from the API in v5.0.42; deprecated, has no effect (removed in v5.0.42, since 2026-12-10)", 'version': "v5.0.42", 'collection_name': "drzln0.akeyless"}},
     )
 
 

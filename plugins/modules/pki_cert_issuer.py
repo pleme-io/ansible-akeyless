@@ -93,6 +93,9 @@ options:
     enable_acme:
       description: "Enable ACME protocol"
       type: bool
+    enable_scep:
+      description: "If set, the cert issuer will support the scep protocol"
+      type: bool
     expiration_event_in:
       description: "How many days before the expiration of the certificate would you like to be notified."
       type: list
@@ -140,6 +143,18 @@ options:
     province:
       description: "Province for issued certificate"
       type: str
+    scep_azure_target:
+      description: "Existing Azure target to associate in dynamic mode"
+      type: str
+    scep_challenge_type:
+      description: "SCEP challenge type. Supported values: static and dynamic"
+      type: str
+    scep_password:
+      description: "SCEP static challenge password. Request-only; never returned by Describe"
+      type: str
+    scep_ra_key_name:
+      description: "SCEP RA key name (intune mode only)"
+      type: str
     scheduled_renew:
       description: "Number of days before expiration to renew certificates"
       type: int
@@ -149,6 +164,9 @@ options:
     signer_key_name:
       description: "Key to sign certificates with"
       type: str
+    split_certificate_chain:
+      description: "If set, separates the leaf certificate from the certificate chain."
+      type: bool
     street_address:
       description: "Street address for issued certificate"
       type: str
@@ -205,6 +223,7 @@ argument_spec = {
     'destination_path': {'type': 'str'},
     'disable_wildcards': {'type': 'bool'},
     'enable_acme': {'type': 'bool'},
+    'enable_scep': {'type': 'bool'},
     'expiration_event_in': {'type': 'list', 'elements': 'str'},
     'gw_cluster_url': {'type': 'str'},
     'is_ca': {'type': 'bool'},
@@ -220,9 +239,14 @@ argument_spec = {
     'postal_code': {'type': 'str'},
     'protect_certificates': {'type': 'bool'},
     'province': {'type': 'str'},
+    'scep_azure_target': {'type': 'str'},
+    'scep_challenge_type': {'type': 'str'},
+    'scep_password': {'type': 'str'},
+    'scep_ra_key_name': {'type': 'str'},
     'scheduled_renew': {'type': 'int'},
     'server_flag': {'type': 'bool'},
     'signer_key_name': {'type': 'str'},
+    'split_certificate_chain': {'type': 'bool'},
     'street_address': {'type': 'str'},
     'tag': {'type': 'list', 'elements': 'str'},
     'ttl': {'type': 'str', 'required': True},

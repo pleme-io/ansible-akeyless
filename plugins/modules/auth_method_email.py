@@ -73,6 +73,10 @@ options:
       description: "Auth Method name"
       type: str
       required: true
+    owner:
+      description: "Auth Method owner (free text, up to 255 characters). On update, omit to keep the current owner
+and pass an empty value to clear it"
+      type: str
     product_type:
       description: "Choose the relevant product type for the auth method [sm, sra, pm, dp, ca, ara]"
       type: list
@@ -113,6 +117,7 @@ argument_spec = {
     'jwt_ttl': {'type': 'int'},
     'mfa_type': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
+    'owner': {'type': 'str'},
     'product_type': {'type': 'list', 'elements': 'str'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

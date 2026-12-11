@@ -30,6 +30,9 @@ options:
     connection_type:
       description: "Type of connection to Windows Server [credentials/parent-target]"
       type: str
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
@@ -46,6 +49,12 @@ options:
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
       type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
+      type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
       type: str
@@ -58,6 +67,9 @@ options:
       type: str
     port:
       description: "WinRM port (default: 5986)"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     use_tls:
       description: "Use TLS for WinRM connection"
@@ -86,15 +98,19 @@ argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
     'certificate': {'type': 'str', 'no_log': True},
     'connection_type': {'type': 'str'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'domain': {'type': 'str'},
     'hostname': {'type': 'str', 'required': True},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'parent_target_name': {'type': 'str'},
     'port': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'use_tls': {'type': 'bool'},
     'gateway_url': {'type': 'str'},
     'access_id': {'type': 'str'},

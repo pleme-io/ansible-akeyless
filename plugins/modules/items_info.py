@@ -37,8 +37,14 @@ advanced_filter:
   description: "Filter by item name/username/website or part of it"
   type: str
   returned: success
+ai_connector_only:
+  description: "Filter by items that are AI connectors. Folders under the path are still
+listed. An older gateway or SaaS ignores it and returns the unfiltered
+list, which --minimal-view cannot reveal because it omits the marker."
+  type: bool
+  returned: success
 ara_only:
-  description: "Filter by items with ARA functionality enabled"
+  description: "Filter by AI connectors that an ARA rule lets the caller use"
   type: bool
   returned: success
 auto_pagination:
@@ -74,7 +80,10 @@ sra_only:
   type: bool
   returned: success
 sub_types:
-  description: ""
+  description: "The item sub types to filter by: generic, password, file, a dynamic
+secret type (e.g. aws, mysql) or a rotated secret target type. Items
+match when any value matches. A rotated secret on a linked target
+matches linked, not its parent target type."
   type: list
   returned: success
 tag:

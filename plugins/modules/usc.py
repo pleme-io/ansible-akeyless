@@ -24,6 +24,9 @@ options:
       type: str
       choices: ["present", "absent"]
       default: present
+    aws_account_id:
+      description: "The AWS account ID to create the secret in. Required when the connector spans multiple account IDs."
+      type: str
     binary_value:
       description: "Use this option if the universal secrets value is a base64 encoded binary"
       type: bool
@@ -43,8 +46,8 @@ options:
       description: "Optional, the passphrase that protects the private key within the pfx certificate (Relevant only for Azure KV certificates)"
       type: str
     region:
-      description: "Optional, create secret in a specific region (GCP only).
-If empty, a global secret will be created (provider default)."
+      description: "AWS Organization scope region or GCP regional secret location.
+GCP creates a global secret when empty."
       type: str
     remote_secret_activation_date:
       description: "Activation date for the secret on the remote endpoint, in UTC format: YYYY-MM-DDTHH:MM:SSZ"
@@ -95,6 +98,7 @@ from ansible_collections.drzln0.akeyless.plugins.module_utils.akeyless_client im
 
 argument_spec = {
     'state': {'type': 'str', 'choices': ['present', 'absent'], 'default': 'present'},
+    'aws_account_id': {'type': 'str'},
     'binary_value': {'type': 'bool'},
     'description': {'type': 'str'},
     'gcp_project_id': {'type': 'str'},

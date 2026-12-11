@@ -36,6 +36,9 @@ options:
     connection_type:
       description: "Type of connection [credentials/cloud-identity]"
       type: str
+    custom_field:
+      description: "Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2"
+      type: dict
     delete_protection:
       description: "Enable delete protection"
       type: bool
@@ -44,6 +47,12 @@ options:
       type: str
     key:
       description: "The name of a key that used to encrypt the target secret value (if empty, the account default protectionKey key will be used)"
+      type: str
+    lock_on_read:
+      description: "Lock this secret after each successful value read"
+      type: str
+    lock_ttl:
+      description: "Lock TTL in minutes"
       type: str
     max_versions:
       description: "Set the maximum number of versions, limited by the account settings defaults."
@@ -57,6 +66,9 @@ options:
       type: str
     resource_name:
       description: "Azure resource name"
+      type: str
+    rotate_on_unlock:
+      description: "Rotate this secret after it is unlocked"
       type: str
     subscription_id:
       description: "Azure subscription ID"
@@ -93,13 +105,17 @@ argument_spec = {
     'client_id': {'type': 'str'},
     'client_secret': {'type': 'str', 'no_log': True},
     'connection_type': {'type': 'str'},
+    'custom_field': {'type': 'dict'},
     'delete_protection': {'type': 'bool'},
     'description': {'type': 'str'},
     'key': {'type': 'str'},
+    'lock_on_read': {'type': 'str'},
+    'lock_ttl': {'type': 'str'},
     'max_versions': {'type': 'str'},
     'name': {'type': 'str', 'required': True},
     'resource_group_name': {'type': 'str'},
     'resource_name': {'type': 'str'},
+    'rotate_on_unlock': {'type': 'str'},
     'subscription_id': {'type': 'str'},
     'tenant_id': {'type': 'str'},
     'use_gw_cloud_identity': {'type': 'bool'},
