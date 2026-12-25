@@ -10122,11 +10122,11 @@
         "substrate": "substrate_6"
       },
       "locked": {
-        "lastModified": 1797316019,
-        "narHash": "sha256-wPyzOQ8sFSuOvxqbp7naE+MYV9/e0X9DfizEPTfuLns=",
+        "lastModified": 1798125109,
+        "narHash": "sha256-dHcjZwSgEZdwkkcNdb3opIN3Ef68ZPzL5FlafHRxuMc=",
         "owner": "pleme-io",
         "repo": "tatara-lisp",
-        "rev": "d0383334513c30d379058edc1fff9cb30124e38f",
+        "rev": "08ebdbe50b686eaadedc84b277cf07f9c990b8d2",
         "type": "github"
       },
       "original": {
